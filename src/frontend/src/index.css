@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Brand palette — OKLCH L C H */
+    --background: 1 0 0;
+    --foreground: 0.145 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.145 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0 0;
+
+    /* Teal primary: #2E5A6A */
+    --primary: 0.4 0.07 210;
+    --primary-foreground: 1 0 0;
+
+    /* Beige secondary: #F3E6D2 */
+    --secondary: 0.92 0.03 70;
+    --secondary-foreground: 0.145 0 0;
+
+    --muted: 0.94 0.015 70;
+    --muted-foreground: 0.45 0 0;
+
+    /* Accent gold: #C8A46A */
+    --accent: 0.72 0.1 65;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.015 70;
+    --input: 0.88 0.015 70;
+    --ring: 0.4 0.07 210;
+
+    /* Cool blue band: #CFE3F2 */
+    --cool-band: 0.89 0.04 228;
+
+    /* CTA gradient stops */
+    --cta-from: 0.73 0.13 55;
+    --cta-to: 0.58 0.1 220;
+
+    /* Headings */
+    --heading: 0.145 0 0;
+    /* Body text */
+    --body-text: 0.38 0 0;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.4 0.07 210;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.92 0.03 70;
+    --sidebar-accent-foreground: 0.145 0 0;
+    --sidebar-border: 0.88 0.015 70;
+    --sidebar-ring: 0.4 0.07 210;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background;
+    color: oklch(var(--body-text));
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", serif;
+    color: oklch(var(--heading));
+    line-height: 1.2;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: "Playfair Display", serif;
+  }
+  .font-sans-body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .text-heading {
+    color: oklch(var(--heading));
+  }
+  .text-body {
+    color: oklch(var(--body-text));
+  }
+  .bg-warm-beige {
+    background-color: oklch(0.93 0.025 70);
+  }
+  .bg-cool-band {
+    background-color: oklch(var(--cool-band));
+  }
+  .bg-teal {
+    background-color: oklch(var(--primary));
+  }
+  .text-teal {
+    color: oklch(var(--primary));
+  }
+  .text-gold {
+    color: oklch(var(--accent));
+  }
+  .border-gold {
+    border-color: oklch(var(--accent));
+  }
+  .bg-cta-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--cta-from)),
+      oklch(var(--cta-to))
+    );
+  }
+  .shadow-card {
+    box-shadow: 0 4px 24px -4px oklch(0.145 0 0 / 0.1), 0 1px 4px
+      oklch(0.145 0 0 / 0.06);
+  }
+  .shadow-card-hover {
+    box-shadow: 0 8px 32px -4px oklch(0.145 0 0 / 0.16), 0 2px 8px
+      oklch(0.145 0 0 / 0.08);
+  }
+}
